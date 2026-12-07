@@ -1,370 +1,503 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Magang - Farrel Zikri</title>
+    <title>Farrel Zikri Suryahadi — Portfolio</title>
+    <meta name="description"
+        content="Portofolio Farrel Zikri Suryahadi — Mahasiswa S1 Informatika UPN Veteran Jawa Timur & Fullstack Developer.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5.3.7 & Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous">
-    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <style>
-        * {
-            font-family: Verdana, Geneva, Tahoma, sans-serif;
-            color: #ffffff;
-            font-size: 14pt;
-        }
-
-        .odd {
-            background-color: rgb(22, 0, 112);
-        }
-
-        .even {
-            background-color: black;
-        }
-
-        .not-tombol button {
-            margin-left: 5px;
-            margin-right: 5px;
-        }
-
-        .project-img {
-            height: 400px;
-            width: 100%;
-            object-fit: cover;
-        }
-
-        .btn-insta {
-            background-color: #f00447;
-            color: white;
-        }
-
-        .btn-insta:hover {
-            background-color: #f882a1;
-            color: white;
-        }
-
-        .navbar {
-            transition: box-shadow 0.3s, background-color 0.3s;
-        }
-
-        .navbar.scrolled {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .navbar-nav .nav-link {
-            transition: color 0.3s, transform 0.3s;
-        }
-
-        .navbar-nav .nav-link.active,
-        .navbar-nav .nav-link:hover {
-            color: #ffd600 !important;
-            transform: scale(1.08);
-        }
-
-        .fade-section {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.4, 0, .2, 1);
-        }
-
-        .fade-section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const navbar = document.querySelector('.navbar');
-            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-            const sections = Array.from(document.querySelectorAll('section[id]'));
-
-            window.addEventListener('scroll', function () {
-                if (window.scrollY > 30) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
-
-                let currentSectionId = sections[0].id;
-                sections.forEach(section => {
-                    const rect = section.getBoundingClientRect();
-                    if (rect.top <= navbar.offsetHeight + 40 && rect.bottom > navbar
-                        .offsetHeight + 40) {
-                        currentSectionId = section.id;
-                    }
-                });
-                navLinks.forEach(link => {
-                    link.classList.toggle('active', link.getAttribute('href') === '#' +
-                        currentSectionId);
-                });
-            });
-
-            navLinks.forEach(link => {
-                link.addEventListener('mouseenter', function () {
-                    this.style.textDecoration = 'underline';
-                    this.style.textUnderlineOffset = '6px';
-                });
-                link.addEventListener('mouseleave', function () {
-                    this.style.textDecoration = 'none';
-                });
-            });
-
-            navLinks.forEach(link => {
-                link.addEventListener('click', function (e) {
-                    const href = this.getAttribute('href');
-                    if (href && href.startsWith('#')) {
-                        e.preventDefault();
-                        const target = document.querySelector(href);
-                        if (target) {
-                            const navbarHeight = navbar.offsetHeight;
-                            const targetPosition = target.getBoundingClientRect().top + window
-                                .pageYOffset - navbarHeight;
-                            window.scrollTo({
-                                top: targetPosition,
-                                behavior: 'smooth'
-                            });
-                        }
-                    }
-                });
-            });
-
-            const fadeSections = document.querySelectorAll('.fade-section');
-
-            function showSectionsOnScroll() {
-                fadeSections.forEach(section => {
-                    const rect = section.getBoundingClientRect();
-                    if (rect.top < window.innerHeight - 80 && rect.bottom > 0) {
-                        section.classList.add('visible');
-                    } else {
-                        section.classList.remove('visible');
-                    }
-                });
-            }
-            window.addEventListener('scroll', showSectionsOnScroll);
-            window.addEventListener('resize', showSectionsOnScroll);
-            showSectionsOnScroll();
-        });
-    </script>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg bg-primary text-white fixed-top">
-        <div class="container-fluid">
-            <a class="navbar-brand ms-5" href="#home">
-                <h3 style="font-weight: 900;" class="text-white">My Portfolio</h3>
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand navbar-brand-text" href="#home">
+                Farrel Zikri<span class="navbar-brand-dot">.</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
+
+            <div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-0">
+                <a href="assets/CV-Farrel-Zikri-Suryahadi.pdf" download="CV Farrel Zikri Suryahadi.pdf"
+                    class="btn btn-primary-custom btn-sm px-3 py-2 d-none d-lg-inline-flex align-items-center">
+                    <i class="bi bi-download me-1"></i> Download CV
+                </a>
+
+                <a href="assets/CV-Farrel-Zikri-Suryahadi.pdf" download="CV Farrel Zikri Suryahadi.pdf"
+                    class="btn btn-primary-custom btn-sm px-2 py-1 d-inline-flex d-lg-none align-items-center mobile-cv-btn"
+                    title="Download CV">
+                    <i class="bi bi-download me-1"></i><span>CV</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item me-3">
-                        <a class="nav-link active text-white" aria-current="page" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item me-3">
-                        <a class="nav-link text-white" href="#profile">Profil</a>
-                    </li>
-                    <li class="nav-item me-3">
-                        <a class="nav-link text-white" href="#skills">Keterampilan</a>
-                    </li>
-                    <li class="nav-item me-3">
-                        <a class="nav-link text-white" href="#experience">Pengalaman</a>
-                    </li>
-                    <li class="nav-item me-3">
-                        <a class="nav-link text-white" href="#projects">Project</a>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="#contact">Kontak</a>
+                        <a class="nav-link" href="#profile">Profil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Keterampilan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Pengalaman</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Project</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontak</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Home Section -->
-    <section id="home" style="padding-top: 15px;" class="odd pb-5 fade-section">
-        <div class="container mt-5">
-            <div class="row pt-5">
-                <div class="col-7 my-auto">
-                    <h1 style="font-weight: 600;">Halo! Nama saya Farrel</h1><br>
-                    <p style="text-align: justify; font-size: 14pt;">Saya seorang mahasiswa informatika yang memiliki
-                        minat di bidang desain UI/UX dan pengembangan web. Saya bersemangat untuk belajar dan berkembang
-                        di bidang ini.
-                    </p><br>
-                    <a href="#projects" type="button" class="btn btn-primary btn-lg me-3">Lihat Project <i
-                            class="bi bi-arrow-return-right ms-2"></i></a>
-                    <a href="https://drive.google.com/file/d/1y4Vx72Ak1zZ4jGSPSD4WgBIQvD-Uuj6A/view?usp=drive_link"
-                        target="_blank" download="CV Farrel" type="button" class="btn btn-secondary btn-lg">Download CV
-                        <i class="bi bi-filetype-pdf ms-2"></i></a>
+    <!-- Home / Hero Section -->
+    <section id="home" class="section-odd hero-section fade-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-12 col-lg-7 order-2 order-lg-1">
+                    <div class="hero-badge mb-3">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        <span>Mahasiswa S1 Informatika • UPN "Veteran" Jawa Timur</span>
+                    </div>
+                    <h1 class="hero-title mb-3">
+                        Halo! Saya <span class="highlight">Farrel Zikri Suryahadi</span>
+                    </h1>
+                    <p class="hero-desc mb-4">
+                        Mahasiswa Informatika dengan pengalaman magang sebagai <strong>Fullstack Developer</strong> di
+                        divisi Software Development serta minat pada pengembangan website dan desain UI/UX. Berkomitmen
+                        untuk terus mengembangkan skill, pengalaman, serta relasi profesional.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <a href="#projects" class="btn btn-primary-custom">
+                            Lihat Project <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                        <a href="assets/CV-Farrel-Zikri-Suryahadi.pdf" download="CV Farrel Zikri Suryahadi.pdf"
+                            class="btn btn-outline-custom">
+                            Download CV <i class="bi bi-file-earmark-pdf ms-2"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-outline-custom">
+                            Kontak Saya
+                        </a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="hero-stat-pill">
+                            <i class="bi bi-code-slash"></i> Fullstack Developer Intern
+                        </span>
+                        <span class="hero-stat-pill">
+                            <i class="bi bi-journal-check"></i> Jurnal Sinta 3, 5 &amp; Non-Sinta
+                        </span>
+                        <span class="hero-stat-pill">
+                            <i class="bi bi-geo-alt-fill"></i> Surabaya, Indonesia
+                        </span>
+                    </div>
                 </div>
-                <div class="col-5 text-end">
-                    <img src="/Logo/Selfie Home.jpg" alt="Image" class="img-fluid rounded-circle w-75 me-5">
+
+                <div class="col-12 col-lg-5 order-1 order-lg-2 text-center">
+                    <div class="hero-photo-frame">
+                        <img src="Logo/Selfie Home.jpg" alt="Foto Farrel Zikri Suryahadi" class="hero-photo-img">
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Profile Section -->
-    <section id="profile" class="even pb-5 fade-section">
+    <section id="profile" class="section-even section-padding fade-section">
         <div class="container">
-            <h1 style="font-weight: 900;" class="text-center mb-4 pt-5">Profil Saya</h1>
-            <div class="row">
-                <div class="col-6 my-auto">
-                    <p class="text-justify" style="font-size: 14pt; text-align: justify;">Saya adalah seorang mahasiswa
-                        Informatika di UPN "Veteran" Jawa Timur. Saya memiliki minat yang kuat dalam desain UI/UX dan
-                        pengembangan web. Berikut beberapa detail mengenai diri saya:</p>
-                    <div class="card bg-dark" style="font-size: 14pt;">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-4">
-                                    <p class="fw-bold">Nama:</p><br>
-                                    <p class="fw-bold">Tanggal Lahir:</p><br>
-                                    <p class="fw-bold">Alamat:</p><br>
-                                    <p class="fw-bold">Email:</p><br>
-                                    <p class="fw-bold">Telepon:</p>
-                                </div>
-                                <div class="col-8">
-                                    <p>Farrel Zikri Suryahadi</p><br>
-                                    <p>11 Juli 2004</p><br>
-                                    <p>Banyu Urip, Surabaya, Indonesia</p><br>
-                                    <p>23081010213@student.upnjatim.ac.id</p><br>
-                                    <p>+62 857-4600-7677</p>
-                                </div>
-                            </div>
+            <div class="text-center mb-5">
+                <h2 class="section-title">Profil Saya</h2>
+                <div class="title-accent"></div>
+                <p class="section-subtitle">
+                    Ringkasan latar belakang akademik, informasi kontak, dan minat pribadi.
+                </p>
+            </div>
+
+            <div class="row align-items-center g-5">
+                <div class="col-12 col-lg-5 text-center">
+                    <div class="about-photo-frame">
+                        <img src="Logo/Selfie About.png" alt="Foto Profil Farrel Zikri Suryahadi"
+                            class="about-photo-img">
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-7">
+                    <p class="text-secondary mb-4" style="font-size: 1.02rem;">
+                        Saya adalah seorang mahasiswa Informatika UPN &ldquo;Veteran&rdquo; Jawa Timur. Selama kuliah
+                        saya merupakan mahasiswa yang teladan serta memiliki beberapa pengalaman di bidang pengembangan
+                        perangkat lunak, publikasi ilmiah, dan organisasi kemahasiswaan. Tujuan saya adalah terus
+                        mengembangkan skill, pengalaman, serta relasi profesional.
+                    </p>
+
+                    <div class="glass-card p-4 mb-4">
+                        <div class="bio-row">
+                            <span class="bio-label"><i class="bi bi-person me-2"></i>Nama Lengkap</span>
+                            <span class="bio-value">Farrel Zikri Suryahadi</span>
+                        </div>
+                        <div class="bio-row">
+                            <span class="bio-label"><i class="bi bi-geo-alt me-2"></i>Domisili</span>
+                            <span class="bio-value">Banyu Urip, Surabaya, Indonesia</span>
+                        </div>
+                        <div class="bio-row">
+                            <span class="bio-label"><i class="bi bi-mortarboard me-2"></i>Pendidikan</span>
+                            <span class="bio-value">S1 Informatika — UPN &ldquo;Veteran&rdquo; Jawa Timur</span>
+                        </div>
+                        <div class="bio-row">
+                            <span class="bio-label"><i class="bi bi-telephone me-2"></i>Telepon / WhatsApp</span>
+                            <span class="bio-value d-flex align-items-center gap-2">
+                                <span>085746007677</span>
+                                <button type="button" class="btn btn-sm btn-outline-light py-0 px-2"
+                                    data-copy="085746007677" data-copy-label="Nomor Telepon" title="Salin Nomor">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                            </span>
                         </div>
                     </div>
-                    <a href="#contact" class="d-grid mx-auto w-100 btn btn-primary mt-3 rounded-pill"><i
-                            class="bi bi-telephone"></i>Hubungi Saya</a>
-                </div>
-                <div class="col-6 text-center">
-                    <img src="/Logo/Selfie About.png" alt="Image" class="text-center img-fluid w-100 mb-3">
+
+                    <div class="mb-4">
+                        <div class="bio-label mb-2">Hobi &amp; Minat</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="hobby-pill"><i class="bi bi-water"></i> Berenang</span>
+                            <span class="hobby-pill"><i class="bi bi-airplane"></i> Vacation</span>
+                            <span class="hobby-pill"><i class="bi bi-controller"></i> Gaming</span>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="btn btn-primary-custom">
+                        <i class="bi bi-send me-2"></i>Hubungi Saya
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="odd pb-5 fade-section">
+    <section id="skills" class="section-odd section-padding fade-section">
         <div class="container">
-            <h1 style="font-weight: 900;" class="text-center mb-4 pt-5">Keterampilan</h1>
-            <p>Saya memiliki keterampilan dalam mendesain sebuah web maupun aplikasi. Berikut adalah beberapa
-                keterampilan yang saya kuasai:</p><br>
-            <div class="row justify-content-center">
-                <div class="col-4 mb-4">
-                    <div class="card h-100 bg-primary text-white rounded-pill">
-                        <div class="card-body text-center">
-                            <img src="Logo/HTML Logo.png" alt="HTML Logo" class="img-fluid" style="height: 50px;">
-                            <h5 class="card-title mt-2">HTML</h5>
+            <div class="text-center mb-4">
+                <h2 class="section-title">Keterampilan</h2>
+                <div class="title-accent"></div>
+                <p class="section-subtitle">
+                    Hard skills (bahasa pemrograman, framework, tools &amp; utility) serta soft skills yang mendukung
+                    pekerjaan tim maupun individu.
+                </p>
+            </div>
+
+            <div class="filter-pills skill-filter-bar mb-4" role="tablist" aria-label="Filter keterampilan">
+                <button type="button" class="filter-btn active" data-skill-filter="soft">Soft Skills</button>
+                <button type="button" class="filter-btn" data-skill-filter="language">Bahasa Pemrograman</button>
+                <button type="button" class="filter-btn" data-skill-filter="framework">Framework</button>
+                <button type="button" class="filter-btn" data-skill-filter="tools">Tools &amp; Utility</button>
+                <button type="button" class="filter-btn skill-filter-all" data-skill-filter="all">Tampilkan Semua</button>
+            </div>
+
+            <div class="row g-3">
+                <!-- Soft Skills -->
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-skill-category="soft">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <i class="bi bi-clock-history fs-3 text-warning"></i>
                         </div>
+                        <div class="skill-name">Manajemen Waktu</div>
+                        <div class="skill-cat">Soft Skill</div>
                     </div>
                 </div>
-                <div class="col-4 mb-4">
-                    <div class="card h-100 bg-primary text-white rounded-pill">
-                        <div class="card-body text-center">
-                            <img src="Logo/CSS Logo.png" alt="CSS Logo" class="img-fluid" style="height: 50px;">
-                            <h5 class="card-title mt-2">CSS</h5>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-skill-category="soft">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <i class="bi bi-chat-dots-fill fs-3 text-info"></i>
                         </div>
+                        <div class="skill-name">Komunikasi</div>
+                        <div class="skill-cat">Soft Skill</div>
                     </div>
                 </div>
-                <div class="col-4 mb-4">
-                    <div class="card h-100 bg-primary text-white rounded-pill">
-                        <div class="card-body text-center">
-                            <img src="Logo/PHP Logo.png" alt="PHP Logo" class="img-fluid" style="height: 50px;">
-                            <h5 class="card-title mt-2">PHP</h5>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-skill-category="soft">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <i class="bi bi-award-fill fs-3 text-warning"></i>
                         </div>
+                        <div class="skill-name">Personal Branding</div>
+                        <div class="skill-cat">Soft Skill</div>
                     </div>
                 </div>
-                <div class="col-4 mb-4">
-                    <div class="card h-100 bg-primary text-white rounded-pill">
-                        <div class="card-body text-center">
-                            <i class="bi bi-javascript" style="font-size: 26pt; color: #f0db4f;"></i>
-                            <h5 class="card-title mt-2">Javascript</h5>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-skill-category="soft">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <i class="bi bi-lightbulb-fill fs-3 text-info"></i>
                         </div>
+                        <div class="skill-name">Berpikir Kritis</div>
+                        <div class="skill-cat">Soft Skill</div>
                     </div>
                 </div>
-                <div class="col-4 mb-4">
-                    <div class="card h-100 bg-primary text-white rounded-pill">
-                        <div class="card-body text-center">
-                            <img src="Logo/Figma Logo.svg" alt="Figma Logo" class="img-fluid" style="height: 50px;">
-                            <h5 class="card-title mt-2">Figma</h5>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-skill-category="soft">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <i class="bi bi-puzzle-fill fs-3 text-warning"></i>
                         </div>
+                        <div class="skill-name">Problem Solving</div>
+                        <div class="skill-cat">Soft Skill</div>
                     </div>
                 </div>
-                <div class="col-4 mb-4">
-                    <div class="card h-100 bg-primary text-white rounded-pill">
-                        <div class="card-body text-center">
-                            <img src="Logo/Laravel Logo.png" alt="Laravel Logo" class="img-fluid" style="height: 50px;">
-                            <h5 class="card-title mt-2">Laravel</h5>
+
+                <!-- Bahasa Pemrograman Web -->
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="language">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <img src="Logo/HTML Logo.png" alt="HTML">
                         </div>
+                        <div class="skill-name">HTML</div>
+                        <div class="skill-cat">Bahasa Web</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="language">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <img src="Logo/CSS Logo.png" alt="CSS">
+                        </div>
+                        <div class="skill-name">CSS</div>
+                        <div class="skill-cat">Bahasa Web</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="language">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <img src="Logo/PHP Logo.png" alt="PHP">
+                        </div>
+                        <div class="skill-name">PHP</div>
+                        <div class="skill-cat">Bahasa Web</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="language">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <img src="Logo/JavaScript Logo.png" alt="JavaScript">
+                        </div>
+                        <div class="skill-name">JavaScript</div>
+                        <div class="skill-cat">Bahasa Web</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="language">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <svg viewBox="0 0 128 128" aria-hidden="true">
+                                <path fill="#3776AB"
+                                    d="M63.4 12C36.6 12 38.3 23.6 38.3 23.6l.1 12h25.5v3.6H28.2S11 37.3 11 64.2s14.9 25.9 14.9 25.9h8.9V77.6s-.5-14.9 14.7-14.9h25.3s14.2.2 14.2-13.7V25.9S91.1 12 63.4 12zM49.3 20.1c2.5 0 4.6 2 4.6 4.6s-2 4.6-4.6 4.6-4.6-2-4.6-4.6 2.1-4.6 4.6-4.6z" />
+                                <path fill="#FFD43B"
+                                    d="M64.6 116c26.8 0 25.1-11.6 25.1-11.6l-.1-12H64.1v-3.6h35.7S117 90.7 117 63.8s-14.9-25.9-14.9-25.9h-8.9v12.5s.5 14.9-14.7 14.9H53.2S39 65.1 39 79v23.1S36.9 116 64.6 116zm14.1-8.1c-2.5 0-4.6-2-4.6-4.6s2-4.6 4.6-4.6 4.6 2 4.6 4.6-2.1 4.6-4.6 4.6z" />
+                            </svg>
+                        </div>
+                        <div class="skill-name">Python</div>
+                        <div class="skill-cat">Bahasa Pemrograman</div>
+                    </div>
+                </div>
+
+                <!-- Framework -->
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="framework">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <img src="Logo/Laravel Logo.png" alt="Laravel">
+                        </div>
+                        <div class="skill-name">Laravel</div>
+                        <div class="skill-cat">Framework</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="framework">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <img src="Logo/ReactJS Logo.webp" alt="React Native">
+                        </div>
+                        <div class="skill-name">React Native</div>
+                        <div class="skill-cat">Framework</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="framework">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <svg viewBox="0 0 128 128" aria-hidden="true">
+                                <path fill="#00DC82"
+                                    d="M71.9 102.5h41.4c2.4 0 4.6-1.3 5.8-3.4 1.2-2.1 1.2-4.7 0-6.8L87.8 38.2c-1.2-2.1-3.4-3.4-5.8-3.4s-4.6 1.3-5.8 3.4l-9.9 17.2-15.4-26.6c-1.2-2.1-3.4-3.4-5.8-3.4s-4.6 1.3-5.8 3.4L8.9 92.3c-1.2 2.1-1.2 4.7 0 6.8 1.2 2.1 3.4 3.4 5.8 3.4h26.8c10.5 0 18.2-4.6 23.5-13.7l12.2-21.1 9.5-16.4 24.4 42.2H77.2l-5.3 9z" />
+                            </svg>
+                        </div>
+                        <div class="skill-name">Nuxt JS</div>
+                        <div class="skill-cat">Framework</div>
+                    </div>
+                </div>
+
+                <!-- Tools & Utility -->
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="tools">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <svg viewBox="0 0 128 128" aria-hidden="true">
+                                <path fill="#007ACC"
+                                    d="M95.6 11.7 52.8 50.9 25.4 30.1l-9.7 4.9v58l9.7 4.9 27.4-20.8 42.8 39.2 18.7-9.1V20.8l-18.7-9.1zm-1.1 27.4v49.8L64.6 64l29.9-24.9z" />
+                            </svg>
+                        </div>
+                        <div class="skill-name">VS Code</div>
+                        <div class="skill-cat">Tools &amp; Utility</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="tools">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <img src="Logo/Figma Logo.svg" alt="Figma">
+                        </div>
+                        <div class="skill-name">Figma</div>
+                        <div class="skill-cat">Tools &amp; Utility</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="tools">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <i class="bi bi-hdd-rack-fill fs-3 text-warning"></i>
+                        </div>
+                        <div class="skill-name">XAMPP / Laragon</div>
+                        <div class="skill-cat">Tools &amp; Utility</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-none" data-skill-category="tools">
+                    <div class="skill-card">
+                        <div class="skill-icon-wrap">
+                            <i class="bi bi-database-fill fs-3 text-info"></i>
+                        </div>
+                        <div class="skill-name">PostgreSQL</div>
+                        <div class="skill-cat">Tools &amp; Utility</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="even pb-5 fade-section">
+    <!-- Experience, Education & Activity Section -->
+    <section id="experience" class="section-even section-padding fade-section">
         <div class="container">
-            <h1 style="font-weight: 900;" class="text-center mb-4 pt-5">Pendidikan dan Pengalaman</h1>
-            <p class="text-center">Berikut beberapa detail pendidikan dan pengalaman selama berada di sebuah instansi
-                maupun organisasi:</p><br>
-            <div class="row">
-                <div class="col-6">
-                    <div class="card bg-primary text-white rounded-5">
-                        <h3 style="font-weight: 600;" class="text-center mb-3 mt-3">Pendidikan</h3>
-                        <div class="card-body bg-dark text-white rounded-5 rounded-top-0">
-                            <div class="row">
-                                <div class="col-8">
-                                    <div>
-                                        <p class="fw-bold">Universitas Pembangunan Nasional "Veteran" Jawa Timur</p>
-                                        <p>S1 - Informatika</p>
-                                    </div><br>
-                                    <div>
-                                        <p class="fw-bold">SMA Negeri 1 Sidoarjo</p>
-                                        <p>MIPA</p>
-                                    </div>
+            <div class="text-center mb-5">
+                <h2 class="section-title">Pengalaman, Pendidikan &amp; Aktivitas</h2>
+                <div class="title-accent"></div>
+                <p class="section-subtitle">
+                    Rekam jejak pengalaman kerja magang, pendidikan formal, serta aktivitas publikasi dan organisasi.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Work Experience -->
+                <div class="col-12 col-lg-6">
+                    <div class="glass-card h-100">
+                        <div class="timeline-card-header">
+                            <i class="bi bi-briefcase-fill"></i>
+                            <h3>Pengalaman Kerja</h3>
+                        </div>
+                        <div class="p-4">
+                            <div class="timeline-item">
+                                <span class="timeline-period">Magang • Januari – Juli 2026</span>
+                                <div class="timeline-role">Fullstack Developer</div>
+                                <div class="timeline-org">PT Greatsoft Solusi Indonesia — Divisi Software Development
                                 </div>
-                                <div class="col-4">
-                                    <div>
-                                        <p>(2023 - Sekarang)</p><br>
-                                        <p></p><br>
-                                    </div><br>
-                                    <div>
-                                        <p>(2020 - 2023)</p>
-                                        <p></p>
-                                    </div>
-                                </div>
+                                <p class="timeline-desc">
+                                    Bertugas membuat dan mengatur jalannya website secara menyeluruh pada divisi
+                                    Software Development.
+                                </p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-6">
-                    <div class="card bg-primary text-white rounded-5">
-                        <h3 style="font-weight: 600;" class="text-center mb-3 mt-3">Pengalaman</h3>
-                        <div class="card-body bg-dark text-white rounded-5 rounded-top-0">
-                            <div class="row">
-                                <div class="col-8">
-                                    <div>
-                                        <p class="fw-bold">Pengurus Unit Kegiatan Mahasiswa Renang</p>
-                                        <p>Anggota Advokasi</p>
-                                        <ul>
-                                            <li>Membuat website informasi Unit Kegiatan Mahasiswa Renang</li>
-                                        </ul>
+
+                <!-- Education -->
+                <div class="col-12 col-lg-6">
+                    <div class="glass-card h-100">
+                        <div class="timeline-card-header">
+                            <i class="bi bi-mortarboard-fill"></i>
+                            <h3>Pendidikan</h3>
+                        </div>
+                        <div class="p-4">
+                            <div class="timeline-item">
+                                <span class="timeline-period">Agustus 2023 – Sekarang</span>
+                                <div class="timeline-role">Universitas Pembangunan Nasional &ldquo;Veteran&rdquo; Jawa
+                                    Timur</div>
+                                <div class="timeline-org">Fakultas Ilmu Komputer | S1 Informatika</div>
+                                <p class="timeline-desc">
+                                    Berfokus pada rekayasa perangkat lunak, pengembangan web, dan penelitian ilmiah.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-period">Juli 2020 – Mei 2023</span>
+                                <div class="timeline-role">SMA Negeri 1 Sidoarjo</div>
+                                <div class="timeline-org">MIPA (Matematika dan Ilmu Pengetahuan Alam)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity & Achievements -->
+                <div class="col-12">
+                    <div class="glass-card">
+                        <div class="timeline-card-header">
+                            <i class="bi bi-stars"></i>
+                            <h3>Aktivitas &amp; Pencapaian</h3>
+                        </div>
+                        <div class="p-4">
+                            <div class="row g-3">
+                                <div class="col-12 col-md-4">
+                                    <div class="activity-item h-100">
+                                        <div class="activity-icon">
+                                            <i class="bi bi-journal-richtext"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold mb-1">Publikasi Jurnal Ilmiah</div>
+                                            <p class="text-secondary small mb-0">
+                                                Telah menerbitkan jurnal terindeks <strong>Sinta 3</strong>,
+                                                <strong>Sinta 5</strong>, dan <strong>non-Sinta</strong>.
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-4">
-                                    <div>
-                                        <p>(Februari 2024 - Desember 2024)</p>
+                                <div class="col-12 col-md-4">
+                                    <div class="activity-item h-100">
+                                        <div class="activity-icon">
+                                            <i class="bi bi-people-fill"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold mb-1">Pengurus UKM Renang (2023)</div>
+                                            <p class="text-secondary small mb-0">
+                                                Menjabat di <strong>Departemen Advokasi</strong> serta turut membuat
+                                                website informasi Unit Kegiatan Mahasiswa Renang.
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <p></p>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="activity-item h-100">
+                                        <div class="activity-icon">
+                                            <i class="bi bi-globe-asia-australia"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold mb-1">Aksi Peduli Lingkungan</div>
+                                            <p class="text-secondary small mb-0">
+                                                Berpartisipasi aktif dalam kegiatan sosial program <strong>Bersih
+                                                    Pantai</strong>.
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -376,153 +509,303 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="odd pb-5 fade-section">
+    <section id="projects" class="section-odd section-padding fade-section">
         <div class="container">
-            <h1 style="font-weight: 900;" class="text-center mb-4 pt-5">Project Saya</h1>
-            <div class="row">
-                <div class="col-6 mb-4">
-                    <div class="card h-100 bg-dark text-white">
-                        <a href="https://github.com/farrelzkrs/Website-UKMR" target="_blank">
-                            <img src="Project/Website UKMR.png"
-                                class="d-block w-100 card-img-top p-3 rounded-5 project-img"
-                                alt="Project Website Informasi Unit Kegiatan Mahasiswa Renang">
-                        </a>
-                        <div class="card-body">
-                            <h5 style="font-weight: 600;" class="card-title mb-4">Website Informasi Unit Kegiatan
-                                Mahasiswa Renang</h5>
-                            <p style="text-align: justify;" class="card-text">Website ini dibuat untuk memberikan
-                                informasi mengenai Unit Kegiatan Mahasiswa Renang di UPN "Veteran" Jawa Timur. Website
-                                ini mencakup informasi tentang kegiatan, jadwal latihan, berita terbaru, dan
-                                kepengurusan.</p>
-                            <div class="not-tombol text-center">
-                                <p class="btn btn-secondary rounded-pill me-3"><img src="Logo/HTML Logo.png" alt="HTML"
-                                        style="height: 30px; margin-right: 7px;">HTML</p>
-                                <p class="btn btn-secondary rounded-pill me-3"><img src="Logo/CSS Logo.png" alt="CSS"
-                                        style="height: 30px; margin-right: 7px;">CSS</p>
-                                <p class="btn btn-secondary rounded-pill"><i class="bi bi-javascript"
-                                        style="font-size: 15pt; color: #f0db4f; margin-right: 7px;"></i>JavaScript</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 mb-4">
-                    <div class="card h-100 bg-dark text-white">
-                        <a href="https://github.com/farrelzkrs/FP-Senku-Coffee" target="_blank">
-                            <img src="Project/Senku Coffee.png"
-                                class="d-block w-100 card-img-top p-3 rounded-5 project-img" alt="Project Senku Coffee">
-                        </a>
-                        <div class="card-body">
-                            <h5 style="font-weight: 600;" class="card-title mb-4">Aplikasi Coffee Shop</h5>
-                            <p style="text-align: justify;" class="card-text">Aplikasi Senku Coffee dirancang sebagai
-                                platform untuk memesan kopi secara online dengan berbagai pilihan menu dan metode
-                                pembayaran yang mudah. Selain kopi, aplikasi ini juga menawarkan berbagai makanan ringan
-                                yang dapat dipesan bersamaan.</p>
-                            <div class="not-tombol text-center">
-                                <p class="btn btn-secondary rounded-pill me-3"><img src="Logo/PHP Logo.png" alt="PHP"
-                                        style="height: 30px; margin-right: 7px;">PHP</p>
-                                <p class="btn btn-secondary rounded-pill me-3"><img src="Logo/CSS Logo.png" alt="CSS"
-                                        style="height: 30px; margin-right: 7px;">CSS</p>
-                                <p class="btn btn-secondary rounded-pill me-3"><img src="Logo/HTML Logo.png" alt="HTML"
-                                        style="height: 30px; margin-right: 7px;">HTML</p>
-                                <p class="btn btn-secondary rounded-pill"><i class="bi bi-javascript"
-                                        style="font-size: 15pt; color: #f0db4f; margin-right: 7px;"></i>JavaScript</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 mb-4">
-                    <div class="card h-100 bg-dark text-white">
-                        <a href="https://www.figma.com/design/jBxews2lDLrPcEiBG6wTDd/WarRia---Aplikasi-Pencari-Pro-Player?node-id=0-1&t=gk5R8nlFNGbNrl3H-1"
-                            target="_blank">
-                            <img src="Project/WarRia.png" class="d-block w-100 card-img-top p-3 rounded-5 project-img"
-                                alt="Project Figma WarRia">
-                        </a>
-                        <div class="card-body">
-                            <h5 style="font-weight: 600;" class="card-title mb-4">UI Aplikasi Player Finder</h5>
-                            <p style="text-align: justify;" class="card-text">Aplikasi yang bisa memesan seorang player
-                                untuk bermain bersama. Terdapat sebuah fitur "daftarkan sebagai player" untuk mendapat
-                                pengalaman bermain sambil mencari cuan. Selain itu, aplikasi ini menyediakan fitur
-                                tampilan live streaming untuk meningkatkan interaksi antar pemain.</p>
-                            <div class="not-tombol text-center">
-                                <p class="btn btn-secondary rounded-pill"><img src="Logo/Figma Logo.svg" alt="Figma"
-                                        style="height: 30px; margin-right: 7px;">Figma</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 mb-4">
-                    <div class="card h-100 bg-dark text-white">
-                        <a href="https://github.com/rozi8/website-pemberitahuan-akademis" target="_blank"><img
-                                src="Project/Educube.png" class="d-block w-100 card-img-top p-3 rounded-5 project-img"
-                                alt="Project Educube">
-                        </a>
+            <div class="text-center mb-4">
+                <h2 class="section-title">Project Saya</h2>
+                <div class="title-accent"></div>
+                <p class="section-subtitle">
+                    Beberapa karya pengembangan website dan desain antarmuka UI/UX yang telah saya kerjakan.
+                </p>
+            </div>
 
-                        <div class="card-body">
-                            <h5 style="font-weight: 600;" class="card-title mb-4">Aplikasi Sistem Akademik Pengingat
-                                Mata Kuliah</h5>
-                            <p style="text-align: justify;" class="card-text">Aplikasi ini dirancang untuk membantu
-                                mahasiswa dalam mengingat jadwal mata kuliah dan tugas-tugas yang harus diselesaikan.
-                                Selain itu, aplikasi ini menyediakan fitur pengingat untuk dosen ketika hendak
-                                menginformasikan kelas. Fitur-fitur utama termasuk pengingat jadwal kuliah, notifikasi
-                                tugas, dan integrasi
-                                dengan kalender akademik.</p>
-                            <div class="not-tombol text-center">
-                                <p class="btn btn-secondary rounded-pill me-3"><img src="Logo/Figma Logo.svg"
-                                        alt="Figma" style="height: 30px; margin-right: 7px;">Figma</p>
-                                <p class="btn btn-secondary rounded-pill me-3"><i class="bi bi-javascript"
-                                        style="font-size: 15pt; color: #f0db4f; margin-right: 7px;"></i>JavaScript</p>
-                                <p class="btn btn-secondary rounded-pill me-3"><img src="Logo/ReactJS Logo.webp"
-                                        alt="ReactJS" style="height: 30px; margin-right: 7px;">ReactJS</p>
-                                <p class="btn btn-secondary rounded-pill me-3"><img src="Logo/PHP Logo.png" alt="PHP"
-                                        style="height: 30px; margin-right: 7px;">PHP</p>
-                                <p class="btn btn-secondary rounded-pill me-3"><img src="Logo/CSS Logo.png" alt="CSS"
-                                        style="height: 30px; margin-right: 7px;">CSS</p>
-                                <p class="btn btn-secondary rounded-pill"><img src="Logo/HTML Logo.png" alt="HTML"
-                                        style="height: 30px; margin-right: 7px;">HTML</p>
+            <div class="filter-pills mb-4" role="tablist" aria-label="Filter project">
+                <button type="button" class="filter-btn active" data-project-filter="all">Semua</button>
+                <button type="button" class="filter-btn" data-project-filter="web">Web Development</button>
+                <button type="button" class="filter-btn" data-project-filter="uiux">UI/UX Design</button>
+            </div>
+
+            <div class="row g-4">
+                <!-- Project 1: UKMR -->
+                <div class="col-12 col-lg-6" data-project-category="web">
+                    <article class="project-card" data-title="Website Informasi Unit Kegiatan Mahasiswa Renang"
+                        data-type="Web Development" data-img="Project/Website UKMR.png"
+                        data-desc="Website ini dibuat untuk memberikan informasi mengenai Unit Kegiatan Mahasiswa Renang di UPN 'Veteran' Jawa Timur. Website ini mencakup informasi tentang kegiatan, jadwal latihan, berita terbaru, dan kepengurusan."
+                        data-tech="HTML, CSS, JavaScript" data-url="https://github.com/farrelzkrs/Website-UKMR">
+                        <div class="project-thumb-wrap">
+                            <img src="Project/Website UKMR.png" class="project-img"
+                                alt="Website Informasi Unit Kegiatan Mahasiswa Renang">
+                            <span class="project-type-badge">Web Development</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Website Informasi Unit Kegiatan Mahasiswa Renang</h3>
+                            <p class="project-desc">
+                                Website ini dibuat untuk memberikan informasi mengenai Unit Kegiatan Mahasiswa Renang di
+                                UPN &ldquo;Veteran&rdquo; Jawa Timur, mencakup kegiatan, jadwal latihan, berita
+                                terbaru, dan kepengurusan.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="tech-badge"><img src="Logo/HTML Logo.png" alt="">HTML</span>
+                                <span class="tech-badge"><img src="Logo/CSS Logo.png" alt="">CSS</span>
+                                <span class="tech-badge"><img src="Logo/JavaScript Logo.png" alt="">JavaScript</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-custom btn-sm flex-fill" data-open-project>
+                                    <i class="bi bi-eye me-1"></i>Detail
+                                </button>
+                                <a href="https://github.com/farrelzkrs/Website-UKMR" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-primary-custom btn-sm flex-fill">
+                                    <i class="bi bi-github me-1"></i>Repository
+                                </a>
                             </div>
                         </div>
-                    </div>
+                    </article>
+                </div>
+
+                <!-- Project 2: Senku Coffee -->
+                <div class="col-12 col-lg-6" data-project-category="web">
+                    <article class="project-card" data-title="Aplikasi Coffee Shop (Senku Coffee)"
+                        data-type="Web Development" data-img="Project/Senku Coffee.png"
+                        data-desc="Aplikasi Senku Coffee dirancang sebagai platform untuk memesan kopi secara online dengan berbagai pilihan menu dan metode pembayaran yang mudah. Selain kopi, aplikasi ini juga menawarkan berbagai makanan ringan yang dapat dipesan bersamaan."
+                        data-tech="PHP, CSS, HTML, JavaScript" data-url="https://github.com/farrelzkrs/FP-Senku-Coffee">
+                        <div class="project-thumb-wrap">
+                            <img src="Project/Senku Coffee.png" class="project-img"
+                                alt="Aplikasi Coffee Shop Senku Coffee">
+                            <span class="project-type-badge">Web Development</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Aplikasi Coffee Shop (Senku Coffee)</h3>
+                            <p class="project-desc">
+                                Platform pemesanan kopi dan makanan ringan secara online dengan katalog menu lengkap
+                                serta alur metode pembayaran yang praktis.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="tech-badge"><img src="Logo/PHP Logo.png" alt="">PHP</span>
+                                <span class="tech-badge"><img src="Logo/HTML Logo.png" alt="">HTML</span>
+                                <span class="tech-badge"><img src="Logo/CSS Logo.png" alt="">CSS</span>
+                                <span class="tech-badge"><img src="Logo/JavaScript Logo.png" alt="">JavaScript</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-custom btn-sm flex-fill" data-open-project>
+                                    <i class="bi bi-eye me-1"></i>Detail
+                                </button>
+                                <a href="https://github.com/farrelzkrs/FP-Senku-Coffee" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-primary-custom btn-sm flex-fill">
+                                    <i class="bi bi-github me-1"></i>Repository
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Project 3: WarRia -->
+                <div class="col-12 col-lg-6" data-project-category="uiux">
+                    <article class="project-card" data-title="UI Aplikasi Player Finder (WarRia)"
+                        data-type="UI/UX Design" data-img="Project/WarRia.png"
+                        data-desc="Aplikasi yang bisa memesan seorang player untuk bermain bersama. Terdapat fitur 'daftarkan sebagai player' untuk mendapat pengalaman bermain sambil mencari penghasilan, serta tampilan live streaming untuk meningkatkan interaksi antar pemain."
+                        data-tech="Figma"
+                        data-url="https://www.figma.com/design/jBxews2lDLrPcEiBG6wTDd/WarRia---Aplikasi-Pencari-Pro-Player?node-id=0-1&t=gk5R8nlFNGbNrl3H-1">
+                        <div class="project-thumb-wrap">
+                            <img src="Project/WarRia.png" class="project-img" alt="UI Aplikasi Player Finder WarRia">
+                            <span class="project-type-badge">UI/UX Design</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">UI Aplikasi Player Finder (WarRia)</h3>
+                            <p class="project-desc">
+                                Desain antarmuka aplikasi untuk mencari partner bermain game, pendaftaran sebagai pro
+                                player, serta fitur live streaming interaktif antar pemain.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="tech-badge"><img src="Logo/Figma Logo.svg" alt="">Figma</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-custom btn-sm flex-fill" data-open-project>
+                                    <i class="bi bi-eye me-1"></i>Detail
+                                </button>
+                                <a href="https://www.figma.com/design/jBxews2lDLrPcEiBG6wTDd/WarRia---Aplikasi-Pencari-Pro-Player?node-id=0-1&t=gk5R8nlFNGbNrl3H-1"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-primary-custom btn-sm flex-fill">
+                                    <i class="bi bi-vector-pen me-1"></i>Lihat Figma
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Project 4: Educube -->
+                <div class="col-12 col-lg-6" data-project-category="web">
+                    <article class="project-card" data-title="Aplikasi Sistem Akademik Pengingat Mata Kuliah (Educube)"
+                        data-type="Web Development" data-img="Project/Educube.png"
+                        data-desc="Aplikasi ini dirancang untuk membantu mahasiswa dalam mengingat jadwal mata kuliah dan tugas-tugas yang harus diselesaikan. Selain itu, tersedia fitur pengingat untuk dosen ketika hendak menginformasikan kelas, notifikasi tugas, serta integrasi dengan kalender akademik."
+                        data-tech="Figma, JavaScript, ReactJS, PHP, CSS, HTML"
+                        data-url="https://github.com/rozi8/website-pemberitahuan-akademis">
+                        <div class="project-thumb-wrap">
+                            <img src="Project/Educube.png" class="project-img" alt="Aplikasi Sistem Akademik Educube">
+                            <span class="project-type-badge">Web Development</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Aplikasi Sistem Akademik Pengingat Mata Kuliah (Educube)</h3>
+                            <p class="project-desc">
+                                Sistem pengingat jadwal mata kuliah dan tugas bagi mahasiswa serta notifikasi kelas
+                                untuk dosen yang terintegrasi dengan kalender akademik.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="tech-badge"><img src="Logo/Figma Logo.svg" alt="">Figma</span>
+                                <span class="tech-badge"><img src="Logo/ReactJS Logo.webp" alt="">ReactJS</span>
+                                <span class="tech-badge"><img src="Logo/JavaScript Logo.png" alt="">JavaScript</span>
+                                <span class="tech-badge"><img src="Logo/PHP Logo.png" alt="">PHP</span>
+                                <span class="tech-badge"><img src="Logo/CSS Logo.png" alt="">CSS</span>
+                                <span class="tech-badge"><img src="Logo/HTML Logo.png" alt="">HTML</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-custom btn-sm flex-fill" data-open-project>
+                                    <i class="bi bi-eye me-1"></i>Detail
+                                </button>
+                                <a href="https://github.com/rozi8/website-pemberitahuan-akademis" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-primary-custom btn-sm flex-fill">
+                                    <i class="bi bi-github me-1"></i>Repository
+                                </a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
+        </div>
     </section>
 
     <!-- Contact Section -->
-    <section style="padding-bottom: 75px;" id="contact" class="even fade-section">
+    <section id="contact" class="section-even section-padding fade-section">
         <div class="container">
-            <h1 style="font-weight: 900;" class="text-center mb-4 pt-5">Kontak</h1>
-            <p>Hubungi saya untuk informasi lebih lanjut dengan kontak yang tertera dibawah ini:</p>
-            <div class="row align-items-center justify-content-center">
-                <a href="https://instagram.com/farrelzkrs" target="_blank"
-                    class="btn btn-insta col-4 mx-auto rounded-start-pill">
-                    <div class="card-body text-center d-flex flex-column align-items-center">
-                        <i class="bi bi-instagram" style="font-size: 32pt;"></i>
-                        <span class="mt-2" style="font-size: 24pt;">Farrel Lerri</span>
-                    </div>
-                </a>
-                <a href="https://www.linkedin.com/in/farrel-zikri-34352328b/" target="_blank"
-                    class="btn btn-primary col-4 mx-auto rounded-0">
-                    <div class="card-body text-center d-flex flex-column align-items-center">
-                        <i class="bi bi-linkedin" style="font-size: 32pt;"></i>
-                        <span class="mt-2" style="font-size: 24pt;">Farrel Zikri</span>
-                    </div>
-                </a>
-                <a href="mailto:farrel.z.suryahadi@gmail.com" target="_blank"
-                    class="btn btn-danger col-4 mx-auto rounded-end-pill">
-                    <div class="card-body text-center d-flex flex-column align-items-center">
-                        <i class="bi bi-envelope" style="font-size: 32pt;"></i>
-                        <span class="mt-2" style="font-size: 24pt;">Farrel Zikri S</span>
-                    </div>
-                </a>
+            <div class="text-center mb-5">
+                <h2 class="section-title">Kontak</h2>
+                <div class="title-accent"></div>
+                <p class="section-subtitle">
+                    Terbuka untuk peluang kolaborasi, magang, maupun pengembangan website. Hubungi saya melalui kanal
+                    berikut:
+                </p>
+            </div>
+
+            <div class="row g-3 justify-content-center">
+                <div class="col-12 col-sm-6 col-lg">
+                    <a href="mailto:farrel.z.suryahadi@gmail.com" class="contact-card email">
+                        <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+                        <div class="fw-bold">Email</div>
+                        <div class="small text-secondary text-break">farrel.z.suryahadi@gmail.com</div>
+                    </a>
+                </div>
+                <div class="col-12 col-sm-6 col-lg">
+                    <a href="https://wa.me/6285746007677" target="_blank" rel="noopener noreferrer"
+                        class="contact-card whatsapp">
+                        <div class="contact-icon"><i class="bi bi-whatsapp"></i></div>
+                        <div class="fw-bold">WhatsApp</div>
+                        <div class="small text-secondary">085746007677</div>
+                    </a>
+                </div>
+                <div class="col-12 col-sm-6 col-lg">
+                    <a href="https://www.linkedin.com/in/farrel-zikri-34352328b/" target="_blank"
+                        rel="noopener noreferrer" class="contact-card linkedin">
+                        <div class="contact-icon"><i class="bi bi-linkedin"></i></div>
+                        <div class="fw-bold">LinkedIn</div>
+                        <div class="small text-secondary">Farrel Zikri</div>
+                    </a>
+                </div>
+                <div class="col-12 col-sm-6 col-lg">
+                    <a href="https://github.com/farrelzkrs" target="_blank" rel="noopener noreferrer"
+                        class="contact-card github">
+                        <div class="contact-icon"><i class="bi bi-github"></i></div>
+                        <div class="fw-bold">GitHub</div>
+                        <div class="small text-secondary">@farrelzkrs</div>
+                    </a>
+                </div>
+                <div class="col-12 col-sm-6 col-lg">
+                    <a href="https://instagram.com/farrelzkrs" target="_blank" rel="noopener noreferrer"
+                        class="contact-card insta">
+                        <div class="contact-icon"><i class="bi bi-instagram"></i></div>
+                        <div class="fw-bold">Instagram</div>
+                        <div class="small text-secondary">@farrelzkrs</div>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-secondary text-white fixed-bottom">
-        <div class="container text-center py-2">
-            <span>&copy; 2025 Farrel Zikri Suryahadi. All rights reserved.</span>
+    <footer class="site-footer">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+            <span>&copy; 2026 Farrel Zikri Suryahadi. All rights reserved.</span>
+            <a href="#home" class="text-decoration-none text-secondary">
+                Kembali ke atas <i class="bi bi-arrow-up-circle ms-1"></i>
+            </a>
         </div>
     </footer>
+
+    <!-- Mobile Web Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Mobile Web">
+        <a href="#home" class="mobile-nav-link active" data-section-link="#home">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Home</span>
+        </a>
+        <a href="#profile" class="mobile-nav-link" data-section-link="#profile">
+            <i class="bi bi-person-fill"></i>
+            <span>Profil</span>
+        </a>
+        <a href="#skills" class="mobile-nav-link" data-section-link="#skills">
+            <i class="bi bi-code-square"></i>
+            <span>Skill</span>
+        </a>
+        <a href="#experience" class="mobile-nav-link" data-section-link="#experience">
+            <i class="bi bi-briefcase-fill"></i>
+            <span>Exp</span>
+        </a>
+        <a href="#projects" class="mobile-nav-link" data-section-link="#projects">
+            <i class="bi bi-grid-fill"></i>
+            <span>Project</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link" data-section-link="#contact">
+            <i class="bi bi-chat-dots-fill"></i>
+            <span>Kontak</span>
+        </a>
+    </nav>
+
+    <!-- Project Detail Modal -->
+    <div class="modal fade modal-dark" id="projectDetailModal" tabindex="-1" aria-labelledby="modalProjectTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <span class="badge bg-primary mb-1" id="modalProjectType"></span>
+                        <h5 class="modal-title fw-bold" id="modalProjectTitle"></h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalProjectImg" src="" alt="" class="img-fluid rounded-4 mb-3 w-100"
+                        style="max-height: 360px; object-fit: cover;">
+                    <p id="modalProjectDesc" class="text-secondary mb-3"></p>
+                    <div class="d-flex flex-wrap gap-2" id="modalProjectStack"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-custom btn-sm" data-bs-dismiss="modal">Tutup</button>
+                    <a id="modalProjectLink" href="#" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-primary-custom btn-sm">
+                        Buka Tautan Project <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copy / Photo Toast -->
+    <div class="copy-toast" id="copyToast" role="status" aria-live="polite">
+        <i class="bi bi-check-circle-fill text-warning"></i>
+        <span id="copyToastMsg"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous">
+        </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
